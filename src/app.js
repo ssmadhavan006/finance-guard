@@ -14,6 +14,13 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Welcome to the Finance Dashboard API! 🚀',
+    docs: 'Check the GitHub repository for API documentation.',
+  });
+});
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/auth',      authRoutes);
 app.use('/users',     userRoutes);
